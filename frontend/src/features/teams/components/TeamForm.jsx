@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import {
-  driverStatuses,
-  emptyDriverForm,
+  emptyTeamForm,
   toPayload,
-  validateDriver,
-} from './driverForm.js'
+  validateTeam,
+} from '../teamForm.js'
 
 function FieldError({ message }) {
   return message ? <small className="field-error">{message}</small> : null
 }
 
-function DriverForm({ initialValues = emptyDriverForm, submitLabel, onSubmit, onCancel }) {
+function TeamForm({ initialValues = emptyTeamForm, isEdit = false, submitLabel, onSubmit, onCancel }) {
   const [form, setForm] = useState(initialValues)
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState(null)
@@ -26,7 +25,7 @@ function DriverForm({ initialValues = emptyDriverForm, submitLabel, onSubmit, on
     e.preventDefault()
     setFormError(null)
 
-    const clientErrors = validateDriver(form)
+    const clientErrors = validateTeam(form, isEdit)
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors)
       return
@@ -35,9 +34,8 @@ function DriverForm({ initialValues = emptyDriverForm, submitLabel, onSubmit, on
     setErrors({})
     setSubmitting(true)
     try {
-      await onSubmit(toPayload(form))
+      await onSubmit(toPayload(form, isEdit))
     } catch (err) {
-      // server-side validation / conflict errors
       setFormError(err.message)
       setErrors(err.fieldErrors ?? {})
     } finally {
@@ -46,86 +44,74 @@ function DriverForm({ initialValues = emptyDriverForm, submitLabel, onSubmit, on
   }
 
   return (
-      <form className="driver-form" onSubmit={handleSubmit} noValidate>
+      <form className="team-form" onSubmit={handleSubmit} noValidate>
         <label>
-          First name
+          Name
           <input
               type="text"
-              name="firstName"
+              name="name"
               maxLength={100}
-              value={form.firstName}
+              value={form.name}
               onChange={handleChange}
-              aria-invalid={Boolean(errors.firstName)}
+              aria-invalid={Boolean(errors.name)}
           />
-          <FieldError message={errors.firstName} />
+          <FieldError message={errors.name} />
         </label>
 
         <label>
-          Last name
+          Short name
           <input
               type="text"
-              name="lastName"
-              maxLength={100}
-              value={form.lastName}
+              name="shortName"
+              maxLength={10}
+              value={form.shortName}
               onChange={handleChange}
-              aria-invalid={Boolean(errors.lastName)}
+              disabled={isEdit}
+              aria-invalid={Boolean(errors.shortName)}
           />
-          <FieldError message={errors.lastName} />
+          {isEdit && <small className="field-hint">Short name cannot be changed</small>}
+          <FieldError message={errors.shortName} />
         </label>
 
         <label>
-          Nationality
+          Country
           <input
               type="text"
-              name="nationality"
+              name="country"
               maxLength={100}
-              value={form.nationality}
+              value={form.country}
               onChange={handleChange}
-              aria-invalid={Boolean(errors.nationality)}
+              aria-invalid={Boolean(errors.country)}
           />
-          <FieldError message={errors.nationality} />
+          <FieldError message={errors.country} />
         </label>
 
         <label>
-          Date of birth
-          <input
-              type="date"
-              name="dateOfBirth"
-              value={form.dateOfBirth}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.dateOfBirth)}
-          />
-          <FieldError message={errors.dateOfBirth} />
-        </label>
-
-        <label>
-          Number
+          Founded year
           <input
               type="number"
-              name="number"
-              min="0"
-              max="999"
+              name="foundedYear"
+              min="1800"
+              max="2100"
               step="1"
-              value={form.number}
+              value={form.foundedYear}
               onChange={handleChange}
-              aria-invalid={Boolean(errors.number)}
+              aria-invalid={Boolean(errors.foundedYear)}
           />
-          <FieldError message={errors.number} />
+          <FieldError message={errors.foundedYear} />
         </label>
 
         <label>
-          Status
-          <select
-              name="status"
-              value={form.status}
+          Team principal
+          <input
+              type="text"
+              name="teamPrincipal"
+              maxLength={150}
+              value={form.teamPrincipal}
               onChange={handleChange}
-              aria-invalid={Boolean(errors.status)}
-          >
-            {driverStatuses.map((s) => (
-                <option key={s.value} value={s.value}>{s.label}</option>
-            ))}
-          </select>
-          <FieldError message={errors.status} />
+              aria-invalid={Boolean(errors.teamPrincipal)}
+          />
+          <FieldError message={errors.teamPrincipal} />
         </label>
 
         {formError && <p className="form-error">{formError}</p>}
@@ -142,4 +128,4 @@ function DriverForm({ initialValues = emptyDriverForm, submitLabel, onSubmit, on
   )
 }
 
-export default DriverForm
+export default TeamForm

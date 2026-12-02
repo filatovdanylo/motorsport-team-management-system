@@ -28,22 +28,6 @@
   border-color: var(--danger);
 }
 
-.field-error {
-  color: var(--danger);
-}
-
-.form-error {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--danger);
-}
-
-.form-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 8px;
-}
-
 /* list */
 .driver-list {
   margin: 0;
@@ -89,20 +73,4 @@
 .driver-actions {
   display: flex;
   gap: 8px;
-}
-
-/* detail */
-.detail-grid {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 8px 24px;
-  margin: 0;
-}
-
-.detail-grid dt {
-  color: var(--muted);
-}
-
-.detail-grid dd {
-  margin: 0;
 }

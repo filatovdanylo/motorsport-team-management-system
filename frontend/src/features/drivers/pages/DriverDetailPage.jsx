@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
-import DriverDetail from '../DriverDetail.jsx'
+import DriverDetail from '../components/DriverDetail.jsx'
 import DriverContractList from '../../contracts/DriverContractList.jsx'
 import RaceResultList from '../../raceResults/RaceResultList.jsx'
 import { driverQueryOptions } from '../api/driversQueries.js'

@@ -1,4 +1,4 @@
-import { formatLabel } from '../../shared/format.js'
+import { formatLabel } from '../../../shared/format.js'
 
 function DriverDetail({ driver }) {
   return (

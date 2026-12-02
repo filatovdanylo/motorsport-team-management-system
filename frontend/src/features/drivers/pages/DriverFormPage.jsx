@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
-import DriverForm from '../DriverForm.jsx'
+import DriverForm from '../components/DriverForm.jsx'
 import { toFormValues } from '../driverForm.js'
 import { driverQueryOptions } from '../api/driversQueries.js'
 import { useCreateDriver, useUpdateDriver } from '../api/driversMutations.js'

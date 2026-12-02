@@ -29,6 +29,27 @@ public interface DriverContractRepository extends JpaRepository<DriverContract, 
     @Query("""
             SELECT dc FROM DriverContract dc
             JOIN FETCH dc.driver
+            JOIN FETCH dc.team t
+            JOIN FETCH dc.season
+            WHERE t.id = :teamId
+            """)
+    List<DriverContract> findAllByTeamIdWithDetails(@Param("teamId") Long teamId);
+
+    @Query("""
+            SELECT dc FROM DriverContract dc
+            JOIN FETCH dc.driver d
+            JOIN FETCH dc.team t
+            JOIN FETCH dc.season
+            WHERE d.id = :driverId AND t.id = :teamId
+            """)
+    List<DriverContract> findAllByDriverIdAndTeamIdWithDetails(
+            @Param("driverId") Long driverId,
+            @Param("teamId") Long teamId
+    );
+
+    @Query("""
+            SELECT dc FROM DriverContract dc
+            JOIN FETCH dc.driver
             JOIN FETCH dc.team
             JOIN FETCH dc.season
             WHERE dc.id = :id

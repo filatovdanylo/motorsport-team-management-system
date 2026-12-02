@@ -1,0 +1,66 @@
+/* form */
+.team-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 640px;
+}
+
+.team-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.team-form input {
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.team-form input:disabled {
+  opacity: 0.6;
+}
+
+.team-form [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* list */
+.team-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.team-short-name {
+  min-width: 6ch;
+  font-weight: 600;
+}
+
+.team-name {
+  flex: 1;
+}
+
+.team-meta {
+  min-width: 10ch;
+  color: var(--muted);
+}
+
+.team-actions {
+  display: flex;
+  gap: 8px;
+}

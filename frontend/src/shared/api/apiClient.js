@@ -12,7 +12,7 @@ async function toApiError(res) {
   try {
     body = await res.json()
   } catch {
-    // no JSON body
+    // no body
   }
 
   return new ApiError(

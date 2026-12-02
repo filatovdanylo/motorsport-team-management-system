@@ -45,10 +45,17 @@ public class DriverContractService {
         this.entityManager = entityManager;
     }
 
-    public List<DriverContractResponse> getAll(Long driverId) {
-        List<DriverContract> contracts = driverId == null
-                ? driverContractRepository.findAllWithDetails()
-                : driverContractRepository.findAllByDriverIdWithDetails(driverId);
+    public List<DriverContractResponse> getAll(Long driverId, Long teamId) {
+        List<DriverContract> contracts;
+        if (driverId != null && teamId != null) {
+            contracts = driverContractRepository.findAllByDriverIdAndTeamIdWithDetails(driverId, teamId);
+        } else if (driverId != null) {
+            contracts = driverContractRepository.findAllByDriverIdWithDetails(driverId);
+        } else if (teamId != null) {
+            contracts = driverContractRepository.findAllByTeamIdWithDetails(teamId);
+        } else {
+            contracts = driverContractRepository.findAllWithDetails();
+        }
 
         return contracts.stream()
                 .map(DriverContractService::mapContractToDto)

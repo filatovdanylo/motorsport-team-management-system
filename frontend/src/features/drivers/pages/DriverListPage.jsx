@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
-import DriverList from '../DriverList.jsx'
+import DriverList from '../components/DriverList.jsx'
 import { driversQueryOptions } from '../api/driversQueries.js'
 import { useDeleteDriver } from '../api/driversMutations.js'
 import '../Drivers.css'

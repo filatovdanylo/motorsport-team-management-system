@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { formatLabel } from '../../shared/format.js'
+import { formatLabel } from '../../../shared/format.js'
 
 function Driver({ driver, onDelete, deleting }) {
   return (

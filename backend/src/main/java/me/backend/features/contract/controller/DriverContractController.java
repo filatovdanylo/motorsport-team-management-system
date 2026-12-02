@@ -21,8 +21,11 @@ public class DriverContractController {
     }
 
     @GetMapping
-    public ResponseEntity<List<DriverContractResponse>> getAll(@RequestParam(required = false) Long driverId) {
-        return ResponseEntity.ok(driverContractService.getAll(driverId));
+    public ResponseEntity<List<DriverContractResponse>> getAll(
+            @RequestParam(required = false) Long driverId,
+            @RequestParam(required = false) Long teamId
+    ) {
+        return ResponseEntity.ok(driverContractService.getAll(driverId, teamId));
     }
 
     @GetMapping("/{id}")

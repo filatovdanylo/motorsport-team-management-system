@@ -3,3 +3,20 @@
   margin: 0 auto;
   padding: 32px 20px;
 }
+
+.main-nav {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.main-nav a.active {
+  color: var(--text);
+  font-weight: 600;
+}
