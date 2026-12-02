@@ -6,6 +6,9 @@ import DriverFormPage from './features/drivers/pages/DriverFormPage.jsx'
 import TeamListPage from './features/teams/pages/TeamListPage.jsx'
 import TeamDetailPage from './features/teams/pages/TeamDetailPage.jsx'
 import TeamFormPage from './features/teams/pages/TeamFormPage.jsx'
+import SeasonListPage from './features/seasons/pages/SeasonListPage.jsx'
+import SeasonDetailPage from './features/seasons/pages/SeasonDetailPage.jsx'
+import SeasonFormPage from './features/seasons/pages/SeasonFormPage.jsx'
 
 function App() {
   return (
@@ -13,6 +16,7 @@ function App() {
         <nav className="main-nav">
           <NavLink to="/drivers">Drivers</NavLink>
           <NavLink to="/teams">Teams</NavLink>
+          <NavLink to="/seasons">Seasons</NavLink>
         </nav>
 
         <Routes>
@@ -27,6 +31,11 @@ function App() {
           <Route path="/teams/new" element={<TeamFormPage />} />
           <Route path="/teams/:id" element={<TeamDetailPage />} />
           <Route path="/teams/:id/edit" element={<TeamFormPage />} />
+
+          <Route path="/seasons" element={<SeasonListPage />} />
+          <Route path="/seasons/new" element={<SeasonFormPage />} />
+          <Route path="/seasons/:id" element={<SeasonDetailPage />} />
+          <Route path="/seasons/:id/edit" element={<SeasonFormPage />} />
 
           <Route path="*" element={<p className="message">Page not found.</p>} />
         </Routes>

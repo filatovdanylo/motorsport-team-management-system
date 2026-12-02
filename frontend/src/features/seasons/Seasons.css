@@ -1,0 +1,71 @@
+/* form */
+.season-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 640px;
+}
+
+.season-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.season-form input,
+.season-form select {
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.season-form [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* list */
+.season-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.season {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.season-year {
+  min-width: 5ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-name {
+  flex: 1;
+}
+
+.season-status {
+  min-width: 10ch;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.season-status--active {
+  color: var(--ok);
+}
+
+.season-actions {
+  display: flex;
+  gap: 8px;
+}
