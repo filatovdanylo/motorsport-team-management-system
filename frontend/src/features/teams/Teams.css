@@ -32,35 +32,6 @@
 }
 
 /* list */
-.team-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.team {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
 .team-short-name {
-  min-width: 6ch;
   font-weight: 600;
-}
-
-.team-name {
-  flex: 1;
-}
-
-.team-meta {
-  min-width: 10ch;
-  color: var(--muted);
-}
-
-.team-actions {
-  display: flex;
-  gap: 8px;
 }

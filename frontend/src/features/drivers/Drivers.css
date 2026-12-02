@@ -29,37 +29,12 @@
 }
 
 /* list */
-.driver-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.driver {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
 .driver-number {
-  min-width: 4ch;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.driver-name {
-  flex: 1;
-}
-
-.driver-meta {
-  min-width: 10ch;
-  color: var(--muted);
-}
-
 .driver-status {
-  min-width: 8ch;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -68,9 +43,4 @@
 
 .driver-status--active {
   color: var(--ok);
-}
-
-.driver-actions {
-  display: flex;
-  gap: 8px;
 }

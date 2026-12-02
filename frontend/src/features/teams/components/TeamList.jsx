@@ -6,16 +6,28 @@ function TeamList({ teams, loading, error, onDelete, deletingId }) {
   if (teams.length === 0) return <p className="message">No teams yet.</p>
 
   return (
-      <ul className="team-list">
-        {teams.map((t) => (
-            <Team
-                key={t.id}
-                team={t}
-                onDelete={onDelete}
-                deleting={deletingId === t.id}
-            />
-        ))}
-      </ul>
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Short name</th>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Founded</th>
+            <th>Principal</th>
+            <th aria-label="Actions" />
+          </tr>
+        </thead>
+        <tbody>
+          {teams.map((t) => (
+              <Team
+                  key={t.id}
+                  team={t}
+                  onDelete={onDelete}
+                  deleting={deletingId === t.id}
+              />
+          ))}
+        </tbody>
+      </table>
   )
 }
 

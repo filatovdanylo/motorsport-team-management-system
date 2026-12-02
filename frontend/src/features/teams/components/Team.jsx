@@ -2,15 +2,15 @@ import { Link } from 'react-router'
 
 function Team({ team, onDelete, deleting }) {
   return (
-      <li className="team">
-        <span className="team-short-name">{team.shortName}</span>
-        <Link to={`/teams/${team.id}`} className="team-name">
-          {team.name}
-        </Link>
-        <span className="team-meta">{team.country}</span>
-        <span className="team-meta">{team.foundedYear}</span>
-        <span className="team-meta">{team.teamPrincipal}</span>
-        <span className="team-actions">
+      <tr>
+        <td className="team-short-name">{team.shortName}</td>
+        <td>
+          <Link to={`/teams/${team.id}`}>{team.name}</Link>
+        </td>
+        <td>{team.country}</td>
+        <td>{team.foundedYear}</td>
+        <td>{team.teamPrincipal}</td>
+        <td className="actions">
           <Link to={`/teams/${team.id}/edit`} className="btn btn--small">Edit</Link>
           <button
               type="button"
@@ -20,8 +20,8 @@ function Team({ team, onDelete, deleting }) {
           >
             {deleting ? 'Deleting...' : 'Delete'}
           </button>
-        </span>
-      </li>
+        </td>
+      </tr>
   )
 }
 

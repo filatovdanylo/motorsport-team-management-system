@@ -29,32 +29,12 @@
 }
 
 /* list */
-.season-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.season {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
 .season-year {
-  min-width: 5ch;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.season-name {
-  flex: 1;
-}
-
 .season-status {
-  min-width: 10ch;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -63,9 +43,4 @@
 
 .season-status--active {
   color: var(--ok);
-}
-
-.season-actions {
-  display: flex;
-  gap: 8px;
 }

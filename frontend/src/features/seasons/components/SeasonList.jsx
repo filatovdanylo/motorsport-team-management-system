@@ -6,16 +6,26 @@ function SeasonList({ seasons, loading, error, onDelete, deletingId }) {
   if (seasons.length === 0) return <p className="message">No seasons yet.</p>
 
   return (
-      <ul className="season-list">
-        {seasons.toSorted((a, b) => b.year - a.year).map((s) => (
-            <Season
-                key={s.id}
-                season={s}
-                onDelete={onDelete}
-                deleting={deletingId === s.id}
-            />
-        ))}
-      </ul>
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th aria-label="Actions" />
+          </tr>
+        </thead>
+        <tbody>
+          {seasons.toSorted((a, b) => b.year - a.year).map((s) => (
+              <Season
+                  key={s.id}
+                  season={s}
+                  onDelete={onDelete}
+                  deleting={deletingId === s.id}
+              />
+          ))}
+        </tbody>
+      </table>
   )
 }
 
