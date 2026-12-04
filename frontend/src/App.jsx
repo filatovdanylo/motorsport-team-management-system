@@ -9,6 +9,9 @@ import TeamFormPage from './features/teams/pages/TeamFormPage.jsx'
 import SeasonListPage from './features/seasons/pages/SeasonListPage.jsx'
 import SeasonDetailPage from './features/seasons/pages/SeasonDetailPage.jsx'
 import SeasonFormPage from './features/seasons/pages/SeasonFormPage.jsx'
+import CircuitListPage from './features/circuits/pages/CircuitListPage.jsx'
+import CircuitDetailPage from './features/circuits/pages/CircuitDetailPage.jsx'
+import CircuitFormPage from './features/circuits/pages/CircuitFormPage.jsx'
 
 function App() {
   return (
@@ -17,6 +20,7 @@ function App() {
           <NavLink to="/drivers">Drivers</NavLink>
           <NavLink to="/teams">Teams</NavLink>
           <NavLink to="/seasons">Seasons</NavLink>
+          <NavLink to="/circuits">Circuits</NavLink>
         </nav>
 
         <Routes>
@@ -36,6 +40,11 @@ function App() {
           <Route path="/seasons/new" element={<SeasonFormPage />} />
           <Route path="/seasons/:id" element={<SeasonDetailPage />} />
           <Route path="/seasons/:id/edit" element={<SeasonFormPage />} />
+
+          <Route path="/circuits" element={<CircuitListPage />} />
+          <Route path="/circuits/new" element={<CircuitFormPage />} />
+          <Route path="/circuits/:id" element={<CircuitDetailPage />} />
+          <Route path="/circuits/:id/edit" element={<CircuitFormPage />} />
 
           <Route path="*" element={<p className="message">Page not found.</p>} />
         </Routes>

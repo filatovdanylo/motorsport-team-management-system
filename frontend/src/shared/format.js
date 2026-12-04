@@ -8,6 +8,10 @@ export function formatMoney(value) {
   return value == null ? '—' : moneyFormatter.format(value)
 }
 
+export function formatKm(value) {
+  return value == null ? '—' : `${Number(value).toFixed(3)} km`
+}
+
 export function formatDuration(ms) {
   if (ms == null) return '—'
 
