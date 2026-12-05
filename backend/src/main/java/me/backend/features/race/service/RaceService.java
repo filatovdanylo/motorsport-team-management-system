@@ -76,7 +76,7 @@ public class RaceService {
                 request.name(),
                 request.roundNumber(),
                 request.raceDate(),
-                Race.Status.SCHEDULED
+                request.status()
         );
         race.setSeason(entityManager.getReference(Season.class, request.seasonId()));
         race.setCircuit(entityManager.getReference(Circuit.class, request.circuitId()));
