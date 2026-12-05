@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { formatLabel, formatMoney } from '../../shared/format.js'
+import { formatLabel, formatMoney } from '../../../shared/format.js'
 
 function DriverContractList({ contracts, loading, error, showDriver = false, showTeam = true }) {
   if (loading) return <p className="message">Loading contracts...</p>

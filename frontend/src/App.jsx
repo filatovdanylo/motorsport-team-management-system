@@ -12,6 +12,9 @@ import SeasonFormPage from './features/seasons/pages/SeasonFormPage.jsx'
 import CircuitListPage from './features/circuits/pages/CircuitListPage.jsx'
 import CircuitDetailPage from './features/circuits/pages/CircuitDetailPage.jsx'
 import CircuitFormPage from './features/circuits/pages/CircuitFormPage.jsx'
+import ContractListPage from './features/contracts/pages/ContractListPage.jsx'
+import ContractDetailPage from './features/contracts/pages/ContractDetailPage.jsx'
+import ContractFormPage from './features/contracts/pages/ContractFormPage.jsx'
 
 function App() {
   return (
@@ -21,6 +24,7 @@ function App() {
           <NavLink to="/teams">Teams</NavLink>
           <NavLink to="/seasons">Seasons</NavLink>
           <NavLink to="/circuits">Circuits</NavLink>
+          <NavLink to="/contracts">Contracts</NavLink>
         </nav>
 
         <Routes>
@@ -45,6 +49,11 @@ function App() {
           <Route path="/circuits/new" element={<CircuitFormPage />} />
           <Route path="/circuits/:id" element={<CircuitDetailPage />} />
           <Route path="/circuits/:id/edit" element={<CircuitFormPage />} />
+
+          <Route path="/contracts" element={<ContractListPage />} />
+          <Route path="/contracts/new" element={<ContractFormPage />} />
+          <Route path="/contracts/:id" element={<ContractDetailPage />} />
+          <Route path="/contracts/:id/edit" element={<ContractFormPage />} />
 
           <Route path="*" element={<p className="message">Page not found.</p>} />
         </Routes>

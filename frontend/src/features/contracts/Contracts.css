@@ -1,0 +1,44 @@
+.contract-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 640px;
+}
+
+.contract-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contract-form input,
+.contract-form select {
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.contract-form [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.contract-season {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.contract-status {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.contract-status--active {
+  color: var(--ok);
+}

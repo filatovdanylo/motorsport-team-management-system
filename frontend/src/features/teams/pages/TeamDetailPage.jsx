@@ -1,10 +1,10 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import TeamDetail from '../components/TeamDetail.jsx'
-import DriverContractList from '../../contracts/DriverContractList.jsx'
+import DriverContractList from '../../contracts/components/DriverContractList.jsx'
 import { teamQueryOptions } from '../api/teamsQueries.js'
 import { useDeleteTeam } from '../api/teamsMutations.js'
-import { teamContractsQueryOptions } from '../../contracts/api/driverContracts.js'
+import { teamContractsQueryOptions } from '../../contracts/api/contractsQueries.js'
 import '../Teams.css'
 
 function TeamDetailPage() {

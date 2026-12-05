@@ -1,11 +1,11 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import DriverDetail from '../components/DriverDetail.jsx'
-import DriverContractList from '../../contracts/DriverContractList.jsx'
+import DriverContractList from '../../contracts/components/DriverContractList.jsx'
 import RaceResultList from '../../raceResults/RaceResultList.jsx'
 import { driverQueryOptions } from '../api/driversQueries.js'
 import { useDeleteDriver } from '../api/driversMutations.js'
-import { driverContractsQueryOptions } from '../../contracts/api/driverContracts.js'
+import { driverContractsQueryOptions } from '../../contracts/api/contractsQueries.js'
 import { driverRaceResultsQueryOptions } from '../../raceResults/api/raceResults.js'
 import '../Drivers.css'
 
