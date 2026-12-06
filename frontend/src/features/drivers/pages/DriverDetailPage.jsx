@@ -2,11 +2,11 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import DriverDetail from '../components/DriverDetail.jsx'
 import DriverContractList from '../../contracts/components/DriverContractList.jsx'
-import RaceResultList from '../../raceResults/RaceResultList.jsx'
+import RaceResultList from '../../raceResults/components/RaceResultList.jsx'
 import { driverQueryOptions } from '../api/driversQueries.js'
 import { useDeleteDriver } from '../api/driversMutations.js'
 import { driverContractsQueryOptions } from '../../contracts/api/contractsQueries.js'
-import { driverRaceResultsQueryOptions } from '../../raceResults/api/raceResults.js'
+import { driverRaceResultsQueryOptions } from '../../raceResults/api/raceResultsQueries.js'
 import '../Drivers.css'
 
 function DriverDetailPage() {
@@ -77,6 +77,7 @@ function DriverDetailPage() {
           <h2>Race results</h2>
           <RaceResultList
               results={resultsQuery.data ?? []}
+              showDriver={false}
               loading={resultsQuery.isPending}
               error={resultsQuery.error}
           />

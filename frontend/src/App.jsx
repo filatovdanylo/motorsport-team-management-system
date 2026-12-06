@@ -18,6 +18,9 @@ import ContractFormPage from './features/contracts/pages/ContractFormPage.jsx'
 import RaceListPage from './features/races/pages/RaceListPage.jsx'
 import RaceDetailPage from './features/races/pages/RaceDetailPage.jsx'
 import RaceFormPage from './features/races/pages/RaceFormPage.jsx'
+import RaceResultListPage from './features/raceResults/pages/RaceResultListPage.jsx'
+import RaceResultDetailPage from './features/raceResults/pages/RaceResultDetailPage.jsx'
+import RaceResultFormPage from './features/raceResults/pages/RaceResultFormPage.jsx'
 
 function App() {
   return (
@@ -29,6 +32,7 @@ function App() {
           <NavLink to="/circuits">Circuits</NavLink>
           <NavLink to="/contracts">Contracts</NavLink>
           <NavLink to="/races">Races</NavLink>
+          <NavLink to="/race-results">Race results</NavLink>
         </nav>
 
         <Routes>
@@ -63,6 +67,11 @@ function App() {
           <Route path="/races/new" element={<RaceFormPage />} />
           <Route path="/races/:id" element={<RaceDetailPage />} />
           <Route path="/races/:id/edit" element={<RaceFormPage />} />
+
+          <Route path="/race-results" element={<RaceResultListPage />} />
+          <Route path="/race-results/new" element={<RaceResultFormPage />} />
+          <Route path="/race-results/:id" element={<RaceResultDetailPage />} />
+          <Route path="/race-results/:id/edit" element={<RaceResultFormPage />} />
 
           <Route path="*" element={<p className="message">Page not found.</p>} />
         </Routes>
