@@ -43,13 +43,13 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
-                "Driver cannot be deleted because it is referenced by contracts or race results"
+                "The record cannot be deleted because it is referenced by other records"
         );
 
         problemDetail.setTitle("Conflict");
         problemDetail.setProperty("timestamp", Instant.now());
 
-        log.error("Driver cannot be deleted", ex);
+        log.error("Data integrity violation", ex);
 
         return problemDetail;
     }

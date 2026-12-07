@@ -1,7 +1,6 @@
 export const emptyContractForm = {
   driverId: '',
   teamId: '',
-  seasonId: '',
   driverRole: 'SECOND_DRIVER',
   contractStart: '',
   contractEnd: '',
@@ -26,7 +25,6 @@ export function toFormValues(contract) {
   return {
     driverId: String(contract.driver.id),
     teamId: String(contract.team.id),
-    seasonId: String(contract.season.id),
     driverRole: contract.driverRole,
     contractStart: contract.contractStart,
     contractEnd: contract.contractEnd,
@@ -39,7 +37,6 @@ export function toPayload(form) {
   return {
     driverId: Number(form.driverId),
     teamId: Number(form.teamId),
-    seasonId: Number(form.seasonId),
     driverRole: form.driverRole,
     contractStart: form.contractStart,
     contractEnd: form.contractEnd,
@@ -54,7 +51,6 @@ export function validateContract(form) {
   const requiredSelects = [
     ['driverId', 'Driver'],
     ['teamId', 'Team'],
-    ['seasonId', 'Season'],
   ]
   for (const [field, label] of requiredSelects) {
     if (!form[field]) errors[field] = `${label} is required`

@@ -10,7 +10,6 @@ function DriverContractList({ contracts, loading, error, showDriver = false, sho
       <table className="data-table">
         <thead>
           <tr>
-            <th>Season</th>
             {showDriver && <th>Driver</th>}
             {showTeam && <th>Team</th>}
             <th>Role</th>
@@ -22,7 +21,6 @@ function DriverContractList({ contracts, loading, error, showDriver = false, sho
         <tbody>
           {contracts.map((c) => (
               <tr key={c.id}>
-                <td>{c.season.name}</td>
                 {showDriver && (
                     <td>
                       <Link to={`/drivers/${c.driver.id}`}>

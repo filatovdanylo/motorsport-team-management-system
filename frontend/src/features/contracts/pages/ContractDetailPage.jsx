@@ -15,8 +15,8 @@ function ContractDetailPage() {
   const contract = contractQuery.data
 
   const handleDelete = () => {
-    const { driver, season } = contract
-    const label = `${driver.firstName} ${driver.lastName} (${season.year})`
+    const { driver, team } = contract
+    const label = `${driver.firstName} ${driver.lastName} (${team.name})`
     if (!window.confirm(`Delete contract of ${label}?`)) return
     deleteMutation.mutate(contract.id, { onSuccess: () => navigate('/contracts') })
   }

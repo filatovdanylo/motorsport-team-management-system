@@ -11,15 +11,13 @@ import me.backend.features.contract.repository.DriverContractRepository;
 import me.backend.features.driver.Driver;
 import me.backend.features.driver.dto.DriverResponse;
 import me.backend.features.driver.service.DriverService;
-import me.backend.features.season.Season;
-import me.backend.features.season.dto.SeasonResponse;
-import me.backend.features.season.service.SeasonService;
 import me.backend.features.team.Team;
 import me.backend.features.team.dto.TeamResponse;
 import me.backend.features.team.service.TeamService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -28,20 +26,17 @@ public class DriverContractService {
     private final DriverContractRepository driverContractRepository;
     private final DriverService driverService;
     private final TeamService teamService;
-    private final SeasonService seasonService;
     private final EntityManager entityManager;
 
     public DriverContractService(
             DriverContractRepository driverContractRepository,
             DriverService driverService,
             TeamService teamService,
-            SeasonService seasonService,
             EntityManager entityManager
     ) {
         this.driverContractRepository = driverContractRepository;
         this.driverService = driverService;
         this.teamService = teamService;
-        this.seasonService = seasonService;
         this.entityManager = entityManager;
     }
 
@@ -72,11 +67,10 @@ public class DriverContractService {
     public DriverContractResponse create(CreateDriverContractRequest request) {
         var driverDto = driverService.getDriverById(request.driverId());
         var teamDto = teamService.getTeamById(request.teamId());
-        var seasonDto = seasonService.getSeasonById(request.seasonId());
 
-        if (driverContractRepository.existsByDriverIdAndTeamIdAndSeasonId(
-                request.driverId(), request.teamId(), request.seasonId())) {
-            throw contractAlreadyExists(request.driverId(), request.teamId(), request.seasonId());
+        if (driverContractRepository.existsByDriverIdAndTeamIdAndContractStart(
+                request.driverId(), request.teamId(), request.contractStart())) {
+            throw contractAlreadyExists(request.driverId(), request.teamId(), request.contractStart());
         }
 
         var newContract = new DriverContract(
@@ -88,11 +82,10 @@ public class DriverContractService {
         );
         newContract.setDriver(entityManager.getReference(Driver.class, request.driverId()));
         newContract.setTeam(entityManager.getReference(Team.class, request.teamId()));
-        newContract.setSeason(entityManager.getReference(Season.class, request.seasonId()));
 
         driverContractRepository.save(newContract);
 
-        return mapContractToDto(newContract, driverDto, teamDto, seasonDto);
+        return mapContractToDto(newContract, driverDto, teamDto);
     }
 
     @Transactional
@@ -102,11 +95,10 @@ public class DriverContractService {
 
         var driverDto = driverService.getDriverById(request.driverId());
         var teamDto = teamService.getTeamById(request.teamId());
-        var seasonDto = seasonService.getSeasonById(request.seasonId());
 
-        if (driverContractRepository.existsByDriverIdAndTeamIdAndSeasonIdAndIdNot(
-                request.driverId(), request.teamId(), request.seasonId(), id)) {
-            throw contractAlreadyExists(request.driverId(), request.teamId(), request.seasonId());
+        if (driverContractRepository.existsByDriverIdAndTeamIdAndContractStartAndIdNot(
+                request.driverId(), request.teamId(), request.contractStart(), id)) {
+            throw contractAlreadyExists(request.driverId(), request.teamId(), request.contractStart());
         }
 
         contract.setDriverRole(request.driverRole());
@@ -116,11 +108,10 @@ public class DriverContractService {
         contract.setStatus(request.status());
         contract.setDriver(entityManager.getReference(Driver.class, request.driverId()));
         contract.setTeam(entityManager.getReference(Team.class, request.teamId()));
-        contract.setSeason(entityManager.getReference(Season.class, request.seasonId()));
 
         driverContractRepository.save(contract);
 
-        return mapContractToDto(contract, driverDto, teamDto, seasonDto);
+        return mapContractToDto(contract, driverDto, teamDto);
     }
 
     @Transactional
@@ -132,16 +123,15 @@ public class DriverContractService {
         driverContractRepository.deleteById(id);
     }
 
-    private static AlreadyExistsException contractAlreadyExists(Long driverId, Long teamId, Long seasonId) {
+    private static AlreadyExistsException contractAlreadyExists(Long driverId, Long teamId, LocalDate contractStart) {
         return new AlreadyExistsException("Contract for driver with id " + driverId
-                + " and team with id " + teamId + " in season with id " + seasonId + " already exists");
+                + " and team with id " + teamId + " starting on " + contractStart + " already exists");
     }
 
     private static DriverContractResponse mapContractToDto(
             DriverContract contract,
             DriverResponse driverDto,
-            TeamResponse teamDto,
-            SeasonResponse seasonDto
+            TeamResponse teamDto
     ) {
         return new DriverContractResponse(
                 contract.getId(),
@@ -151,15 +141,13 @@ public class DriverContractService {
                 contract.getSalary(),
                 contract.getStatus(),
                 driverDto,
-                teamDto,
-                seasonDto
+                teamDto
         );
     }
 
     private static DriverContractResponse mapContractToDto(DriverContract contract) {
         Driver driver = contract.getDriver();
         Team team = contract.getTeam();
-        Season season = contract.getSeason();
 
         return mapContractToDto(
                 contract,
@@ -179,12 +167,6 @@ public class DriverContractService {
                         team.getCountry(),
                         team.getFoundedYear(),
                         team.getTeamPrincipal()
-                ),
-                new SeasonResponse(
-                        season.getId(),
-                        season.getName(),
-                        season.getYear(),
-                        season.getStatus()
                 )
         );
     }

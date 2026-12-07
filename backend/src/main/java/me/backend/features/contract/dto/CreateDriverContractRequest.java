@@ -20,10 +20,6 @@ public record CreateDriverContractRequest(
         Long teamId,
 
         @NotNull
-        @Positive
-        Long seasonId,
-
-        @NotNull
         DriverContract.DriverRole driverRole,
 
         @NotNull

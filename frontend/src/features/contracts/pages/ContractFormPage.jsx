@@ -6,7 +6,6 @@ import { contractQueryOptions } from '../api/contractsQueries.js'
 import { useCreateContract, useUpdateContract } from '../api/contractsMutations.js'
 import { driversQueryOptions } from '../../drivers/api/driversQueries.js'
 import { teamsQueryOptions } from '../../teams/api/teamsQueries.js'
-import { seasonsQueryOptions } from '../../seasons/api/seasonsQueries.js'
 import '../Contracts.css'
 
 function ContractFormPage() {
@@ -17,7 +16,6 @@ function ContractFormPage() {
   const contractQuery = useQuery({ ...contractQueryOptions(id), enabled: isEdit })
   const driversQuery = useQuery(driversQueryOptions())
   const teamsQuery = useQuery(teamsQueryOptions())
-  const seasonsQuery = useQuery(seasonsQueryOptions())
   const createMutation = useCreateContract()
   const updateMutation = useUpdateContract(id)
   const mutation = isEdit ? updateMutation : createMutation
@@ -29,7 +27,7 @@ function ContractFormPage() {
     navigate(`/contracts/${saved.id}`)
   }
 
-  const queries = [driversQuery, teamsQuery, seasonsQuery, ...(isEdit ? [contractQuery] : [])]
+  const queries = [driversQuery, teamsQuery, ...(isEdit ? [contractQuery] : [])]
   const failed = queries.find((q) => q.isError)
 
   let content
@@ -44,7 +42,6 @@ function ContractFormPage() {
             initialValues={isEdit ? toFormValues(contractQuery.data) : undefined}
             drivers={driversQuery.data}
             teams={teamsQuery.data}
-            seasons={seasonsQuery.data}
             submitLabel={isEdit ? 'Save changes' : 'Create contract'}
             onSubmit={handleSubmit}
             onCancel={() => navigate(backPath)}

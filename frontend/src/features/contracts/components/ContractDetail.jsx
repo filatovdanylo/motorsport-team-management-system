@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { formatLabel, formatMoney } from '../../../shared/format.js'
 
 function ContractDetail({ contract }) {
-  const { driver, team, season } = contract
+  const { driver, team } = contract
 
   return (
       <dl className="detail-grid">
@@ -16,11 +16,6 @@ function ContractDetail({ contract }) {
         <dt>Team</dt>
         <dd>
           <Link to={`/teams/${team.id}`}>{team.name}</Link>
-        </dd>
-
-        <dt>Season</dt>
-        <dd>
-          <Link to={`/seasons/${season.id}`}>{season.year}: {season.name}</Link>
         </dd>
 
         <dt>Role</dt>

@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,7 +14,6 @@ public interface DriverContractRepository extends JpaRepository<DriverContract, 
             SELECT dc FROM DriverContract dc
             JOIN FETCH dc.driver
             JOIN FETCH dc.team
-            JOIN FETCH dc.season
             """)
     List<DriverContract> findAllWithDetails();
 
@@ -21,7 +21,6 @@ public interface DriverContractRepository extends JpaRepository<DriverContract, 
             SELECT dc FROM DriverContract dc
             JOIN FETCH dc.driver d
             JOIN FETCH dc.team
-            JOIN FETCH dc.season
             WHERE d.id = :driverId
             """)
     List<DriverContract> findAllByDriverIdWithDetails(@Param("driverId") Long driverId);
@@ -30,7 +29,6 @@ public interface DriverContractRepository extends JpaRepository<DriverContract, 
             SELECT dc FROM DriverContract dc
             JOIN FETCH dc.driver
             JOIN FETCH dc.team t
-            JOIN FETCH dc.season
             WHERE t.id = :teamId
             """)
     List<DriverContract> findAllByTeamIdWithDetails(@Param("teamId") Long teamId);
@@ -39,7 +37,6 @@ public interface DriverContractRepository extends JpaRepository<DriverContract, 
             SELECT dc FROM DriverContract dc
             JOIN FETCH dc.driver d
             JOIN FETCH dc.team t
-            JOIN FETCH dc.season
             WHERE d.id = :driverId AND t.id = :teamId
             """)
     List<DriverContract> findAllByDriverIdAndTeamIdWithDetails(
@@ -51,12 +48,12 @@ public interface DriverContractRepository extends JpaRepository<DriverContract, 
             SELECT dc FROM DriverContract dc
             JOIN FETCH dc.driver
             JOIN FETCH dc.team
-            JOIN FETCH dc.season
             WHERE dc.id = :id
             """)
     Optional<DriverContract> findByIdWithDetails(@Param("id") Long id);
 
-    boolean existsByDriverIdAndTeamIdAndSeasonId(Long driverId, Long teamId, Long seasonId);
+    boolean existsByDriverIdAndTeamIdAndContractStart(Long driverId, Long teamId, LocalDate contractStart);
 
-    boolean existsByDriverIdAndTeamIdAndSeasonIdAndIdNot(Long driverId, Long teamId, Long seasonId, Long id);
+    boolean existsByDriverIdAndTeamIdAndContractStartAndIdNot(
+            Long driverId, Long teamId, LocalDate contractStart, Long id);
 }

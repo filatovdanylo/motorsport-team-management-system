@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { formatLabel } from '../../../shared/format.js'
 
 function Contract({ contract, onDelete, deleting }) {
-  const { driver, team, season } = contract
+  const { driver, team } = contract
 
   return (
       <tr>
@@ -14,8 +14,8 @@ function Contract({ contract, onDelete, deleting }) {
         <td>
           <Link to={`/teams/${team.id}`}>{team.name}</Link>
         </td>
-        <td className="contract-season">{season.year}</td>
         <td>{formatLabel(contract.driverRole)}</td>
+        <td>{contract.contractStart} – {contract.contractEnd}</td>
         <td className={`contract-status contract-status--${contract.status.toLowerCase()}`}>
           {formatLabel(contract.status)}
         </td>

@@ -15,7 +15,6 @@ function ContractForm({
   initialValues = emptyContractForm,
   drivers,
   teams,
-  seasons,
   submitLabel,
   onSubmit,
   onCancel,
@@ -85,22 +84,6 @@ function ContractForm({
             ))}
           </select>
           <FieldError message={errors.teamId} />
-        </label>
-
-        <label>
-          Season
-          <select
-              name="seasonId"
-              value={form.seasonId}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.seasonId)}
-          >
-            <option value="">Select season</option>
-            {seasons.map((s) => (
-                <option key={s.id} value={s.id}>{s.year}: {s.name}</option>
-            ))}
-          </select>
-          <FieldError message={errors.seasonId} />
         </label>
 
         <label>

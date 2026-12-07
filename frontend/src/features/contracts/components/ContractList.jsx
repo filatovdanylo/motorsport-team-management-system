@@ -7,7 +7,7 @@ function ContractList({ contracts, loading, error, onDelete, deletingId }) {
 
   const sorted = contracts.toSorted(
       (a, b) =>
-          b.season.year - a.season.year ||
+          b.contractStart.localeCompare(a.contractStart) ||
           a.driver.lastName.localeCompare(b.driver.lastName),
   )
 
@@ -17,8 +17,8 @@ function ContractList({ contracts, loading, error, onDelete, deletingId }) {
           <tr>
             <th>Driver</th>
             <th>Team</th>
-            <th>Season</th>
             <th>Role</th>
+            <th>Period</th>
             <th>Status</th>
             <th aria-label="Actions" />
           </tr>

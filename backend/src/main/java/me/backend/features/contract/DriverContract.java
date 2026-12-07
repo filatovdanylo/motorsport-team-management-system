@@ -2,7 +2,6 @@ package me.backend.features.contract;
 
 import jakarta.persistence.*;
 import me.backend.features.driver.Driver;
-import me.backend.features.season.Season;
 import me.backend.features.team.Team;
 
 import java.math.BigDecimal;
@@ -22,10 +21,6 @@ public class DriverContract {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "team_id", nullable = false)
     private Team team;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "season_id", nullable = false)
-    private Season season;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
@@ -90,14 +85,6 @@ public class DriverContract {
 
     public void setTeam(Team team) {
         this.team = team;
-    }
-
-    public Season getSeason() {
-        return season;
-    }
-
-    public void setSeason(Season season) {
-        this.season = season;
     }
 
     public DriverRole getDriverRole() {

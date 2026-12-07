@@ -2,7 +2,6 @@ package me.backend.features.contract.dto;
 
 import me.backend.features.contract.DriverContract;
 import me.backend.features.driver.dto.DriverResponse;
-import me.backend.features.season.dto.SeasonResponse;
 import me.backend.features.team.dto.TeamResponse;
 
 import java.math.BigDecimal;
@@ -16,7 +15,6 @@ public record DriverContractResponse(
         BigDecimal salary,
         DriverContract.Status status,
         DriverResponse driver,
-        TeamResponse team,
-        SeasonResponse season
+        TeamResponse team
 ) {
 }

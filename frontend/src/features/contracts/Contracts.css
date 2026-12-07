@@ -27,11 +27,6 @@
   border-color: var(--danger);
 }
 
-.contract-season {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
 .contract-status {
   font-size: 12px;
   text-transform: uppercase;
