@@ -1,6 +1,7 @@
 package me.backend.features.user;
 
 import jakarta.persistence.*;
+import me.backend.features.team.Team;
 
 import java.time.OffsetDateTime;
 
@@ -14,13 +15,18 @@ public class User {
     private String username;
     private String email;
     private String passwordHash;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Team team;
+
     @Enumerated(EnumType.STRING)
     private Role role;
+
     private OffsetDateTime createdAt;
 
     public enum Role {
-        MANAGER,
         VIEWER,
+        MANAGER,
         ADMIN
     }
 
@@ -79,5 +85,13 @@ public class User {
 
     public Long getId() {
         return id;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
+
+    public void setTeam(Team team) {
+        this.team = team;
     }
 }

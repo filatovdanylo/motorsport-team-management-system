@@ -1,8 +1,10 @@
 package me.backend.features.team;
 
 import jakarta.persistence.*;
+import me.backend.features.user.User;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Entity
 public class Team {
@@ -18,6 +20,9 @@ public class Team {
 
     @Column(nullable = false, length = 100)
     private String country;
+
+    @OneToMany(fetch = FetchType.LAZY)
+    private List<User> managers;
 
     private Integer foundedYear;
 
