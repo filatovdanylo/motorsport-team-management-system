@@ -10,7 +10,6 @@ import me.backend.features.auth.service.AuthService;
 import me.backend.features.user.dto.UserResponse;
 import me.backend.features.user.service.UserService;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -47,14 +46,16 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<UserResponse> login(
-            @RequestBody LoginRequest loginRequest,
+            @RequestBody @Valid LoginRequest loginRequest,
             HttpServletRequest request,
             HttpServletResponse response) {
 
         SecurityContext context = authService.authenticate(loginRequest.username(), loginRequest.password());
         securityContextRepository.saveContext(context, request, response);
 
-        return ResponseEntity.ok(new UserResponse());
+        var user = userService.getUserByUsername(loginRequest.username());
+
+        return ResponseEntity.ok(user);
     }
 
     @PostMapping("/register")
@@ -81,9 +82,10 @@ public class AuthController {
 
     @PostMapping("/password")
     public ResponseEntity<?> changePassword(
-            @RequestBody @Valid ChangePasswordRequest changePasswordRequest
+            @RequestBody @Valid ChangePasswordRequest changePasswordRequest,
+            Authentication authentication
     ) {
-        userService.changePassword(changePasswordRequest);
+        userService.changePassword(changePasswordRequest, authentication.getName());
 
         return ResponseEntity.noContent().build();
     }

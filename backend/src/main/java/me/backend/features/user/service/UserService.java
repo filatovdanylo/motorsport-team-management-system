@@ -24,6 +24,13 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    public UserResponse getUserByUsername(String username) {
+        var user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
+
+        return toDto(user);
+    }
+
     @Transactional
     public UserResponse register(RegisterRequest request) {
         String username = request.username();
@@ -44,27 +51,11 @@ public class UserService {
 
         userRepository.save(newUser);
 
-        return new UserResponse(
-                newUser.getId(),
-                newUser.getUsername(),
-                newUser.getEmail(),
-                newUser.getRole().toString(),
-                new TeamResponse(
-                        newUser.getTeam().getId(),
-                        newUser.getTeam().getName(),
-                        newUser.getTeam().getShortName(),
-                        newUser.getTeam().getCountry(),
-                        newUser.getTeam().getFoundedYear(),
-                        newUser.getTeam().getTeamPrincipal()
-                ),
-                newUser.getCreatedAt()
-        );
+        return toDto(newUser);
     }
 
     @Transactional
-    public void changePassword(ChangePasswordRequest changePasswordRequest) {
-        String username = changePasswordRequest.username();
-
+    public void changePassword(ChangePasswordRequest changePasswordRequest, String username) {
         var user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
 
@@ -78,5 +69,23 @@ public class UserService {
 
         user.setPasswordHash(newPasswordHash);
         userRepository.save(user);
+    }
+
+    private static UserResponse toDto(User user) {
+        return new UserResponse(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole().toString(),
+                new TeamResponse(
+                        user.getTeam().getId(),
+                        user.getTeam().getName(),
+                        user.getTeam().getShortName(),
+                        user.getTeam().getCountry(),
+                        user.getTeam().getFoundedYear(),
+                        user.getTeam().getTeamPrincipal()
+                ),
+                user.getCreatedAt()
+        );
     }
 }

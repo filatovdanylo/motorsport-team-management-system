@@ -1,11 +1,12 @@
 package me.backend.features.auth.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record LoginRequest(
-        @Size(min = 3, max = 50)
+        @NotBlank
         String username,
-        @Size(min = 8, max = 72)
+
+        @NotBlank
         String password
-) {
-}
+) {}
