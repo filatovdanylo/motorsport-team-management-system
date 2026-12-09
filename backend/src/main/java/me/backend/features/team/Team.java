@@ -21,7 +21,7 @@ public class Team {
     @Column(nullable = false, length = 100)
     private String country;
 
-    @OneToMany(fetch = FetchType.LAZY)
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "team")
     private List<User> managers;
 
     private Integer foundedYear;
