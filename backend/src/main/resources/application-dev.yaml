@@ -1,3 +1,8 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5433/motorsport-management-system-db

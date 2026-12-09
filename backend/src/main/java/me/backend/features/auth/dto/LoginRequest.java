@@ -1,7 +1,6 @@
 package me.backend.features.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 
 public record LoginRequest(
         @NotBlank

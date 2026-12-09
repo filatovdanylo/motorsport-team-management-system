@@ -20,5 +20,4 @@ server:
       timeout: 30m
       cookie:
         http-only: true
-        secure: false
         same-site: lax

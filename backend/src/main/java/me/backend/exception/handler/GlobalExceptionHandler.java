@@ -2,11 +2,16 @@ package me.backend.exception.handler;
 
 import lombok.extern.slf4j.Slf4j;
 import me.backend.exception.AlreadyExistsException;
+import me.backend.exception.FieldValidationException;
 import me.backend.exception.ResourceNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -71,7 +76,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ProblemDetail handleInvalidFormatException(HttpMessageNotReadableException ex) {
+    public ProblemDetail handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
                 "Invalid request body"
@@ -96,6 +101,64 @@ public class GlobalExceptionHandler {
         problemDetail.setProperty("timestamp", Instant.now());
 
         log.warn("Resource already exists: {}", ex.getMessage());
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(FieldValidationException.class)
+    public ProblemDetail handleFieldValidationException(FieldValidationException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Validation failed for one or more request parameters"
+        );
+
+        problemDetail.setTitle("Invalid Request Body");
+        problemDetail.setProperty("errors", Map.of(ex.getField(), ex.getMessage()));
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        log.warn("Field validation failed: {}={}", ex.getField(), ex.getMessage());
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail handleBadCredentialsException(BadCredentialsException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED,
+                "Invalid username or password"
+        );
+
+        problemDetail.setTitle("Unauthorized");
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        log.warn("Failed login attempt");
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ProblemDetail handleAuthenticationException(AuthenticationException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED,
+                "Authentication is required"
+        );
+
+        problemDetail.setTitle("Unauthorized");
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail handleAccessDeniedException(AccessDeniedException ex) {
+        String detail = ex instanceof CsrfException
+                ? "Invalid or missing CSRF token"
+                : "You do not have permission to access this resource";
+
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, detail);
+
+        problemDetail.setTitle("Forbidden");
+        problemDetail.setProperty("timestamp", Instant.now());
 
         return problemDetail;
     }

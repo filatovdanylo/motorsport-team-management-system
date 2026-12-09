@@ -9,9 +9,11 @@ import me.backend.features.auth.dto.RegisterRequest;
 import me.backend.features.auth.service.AuthService;
 import me.backend.features.user.dto.UserResponse;
 import me.backend.features.user.service.UserService;
+import me.backend.security.AuthenticatedUser;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.security.web.context.SecurityContextRepository;
@@ -25,8 +27,8 @@ public class AuthController {
     private final AuthService authService;
     private final UserService userService;
     private final SecurityContextRepository securityContextRepository;
-    private final SecurityContextLogoutHandler logoutHandler =
-            new SecurityContextLogoutHandler();
+    private final SecurityContextLogoutHandler logoutHandler
+            = new SecurityContextLogoutHandler();
 
     public AuthController(
             AuthService authService,
@@ -43,49 +45,53 @@ public class AuthController {
         return token;
     }
 
-
     @PostMapping("/login")
     public ResponseEntity<UserResponse> login(
             @RequestBody @Valid LoginRequest loginRequest,
             HttpServletRequest request,
-            HttpServletResponse response) {
-
+            HttpServletResponse response
+    ) {
         SecurityContext context = authService.authenticate(loginRequest.username(), loginRequest.password());
+
+        if (request.getSession(false) != null) {
+            request.changeSessionId();
+        }
         securityContextRepository.saveContext(context, request, response);
 
-        var user = userService.getUserByUsername(loginRequest.username());
+        var principal = (AuthenticatedUser) context.getAuthentication().getPrincipal();
 
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(userService.getUserById(principal.id()));
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(
-            @RequestBody @Valid RegisterRequest registerRequest
-    ) {
+    public ResponseEntity<UserResponse> register(@RequestBody @Valid RegisterRequest registerRequest) {
         var newUser = userService.register(registerRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(newUser);
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(Authentication authentication,
-                                       HttpServletRequest request,
-                                       HttpServletResponse response) {
+    public ResponseEntity<Void> logout(
+            Authentication authentication,
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) {
         logoutHandler.logout(request, response, authentication);
+
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/me")
-    public ResponseEntity<?> getCurrentUser(Authentication authentication) {
-        return ResponseEntity.ok(authentication);
+    public ResponseEntity<UserResponse> getCurrentUser(@AuthenticationPrincipal AuthenticatedUser actor) {
+        return ResponseEntity.ok(userService.getUserById(actor.id()));
     }
 
-    @PostMapping("/password")
-    public ResponseEntity<?> changePassword(
+    @PutMapping("/password")
+    public ResponseEntity<Void> changePassword(
             @RequestBody @Valid ChangePasswordRequest changePasswordRequest,
-            Authentication authentication
+            @AuthenticationPrincipal AuthenticatedUser actor
     ) {
-        userService.changePassword(changePasswordRequest, authentication.getName());
+        userService.changePassword(actor.id(), changePasswordRequest);
 
         return ResponseEntity.noContent().build();
     }

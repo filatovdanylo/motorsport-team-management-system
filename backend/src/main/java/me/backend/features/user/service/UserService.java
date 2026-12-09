@@ -1,6 +1,7 @@
 package me.backend.features.user.service;
 
 import me.backend.exception.AlreadyExistsException;
+import me.backend.exception.FieldValidationException;
 import me.backend.exception.ResourceNotFoundException;
 import me.backend.features.auth.dto.ChangePasswordRequest;
 import me.backend.features.auth.dto.RegisterRequest;
@@ -8,7 +9,7 @@ import me.backend.features.team.dto.TeamResponse;
 import me.backend.features.user.User;
 import me.backend.features.user.dto.UserResponse;
 import me.backend.features.user.repository.UserRepository;
-import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,71 +20,84 @@ import java.time.OffsetDateTime;
 public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public UserResponse getUserByUsername(String username) {
-        var user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
-
-        return toDto(user);
+    @Transactional(readOnly = true)
+    public UserResponse getUserById(long id) {
+        return userRepository.findByIdWithTeam(id)
+                .map(UserService::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("User with id " + id + " not found"));
     }
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
-        String username = request.username();
-
-        if (userRepository.existsByUsernameIgnoreCase(username)) {
+        if (userRepository.existsByUsernameIgnoreCase(request.username())) {
             throw new AlreadyExistsException("User with such username already exists");
         }
+        if (userRepository.existsByEmailIgnoreCase(request.email())) {
+            throw new AlreadyExistsException("User with such email already exists");
+        }
 
-        String passwordHash = passwordEncoder.encode(request.password());
-
-        var newUser = new User(
-                username,
-                request.email(),
-                passwordHash,
-                User.Role.VIEWER,
-                OffsetDateTime.now()
-        );
-
-        userRepository.save(newUser);
-
-        return toDto(newUser);
+        return toDto(createUser(request.username(), request.email(), request.password(), User.Role.VIEWER));
     }
 
     @Transactional
-    public void changePassword(ChangePasswordRequest changePasswordRequest, String username) {
-        var user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
-
-        if (!passwordEncoder.matches(
-                changePasswordRequest.currentPassword(),
-                user.getPasswordHash())) {
-            throw new BadCredentialsException("Current password is incorrect");
+    public boolean createAdminIfAbsent(String username, String email, String password) {
+        if (userRepository.countByRole(User.Role.ADMIN) > 0) {
+            return false;
         }
 
-        String newPasswordHash = passwordEncoder.encode(changePasswordRequest.newPassword());
+        createUser(username, email, password, User.Role.ADMIN);
+        return true;
+    }
 
-        user.setPasswordHash(newPasswordHash);
-        userRepository.save(user);
+    @Transactional
+    public void changePassword(long userId, ChangePasswordRequest request) {
+        var user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User with id " + userId + " not found"));
+
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+            throw new FieldValidationException("currentPassword", "Current password is incorrect");
+        }
+
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+    }
+
+    private User createUser(String username, String email, String password, User.Role role) {
+        var user = new User(
+                username,
+                email,
+                passwordEncoder.encode(password),
+                role,
+                OffsetDateTime.now()
+        );
+
+        try {
+            return userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException ex) {
+            throw new AlreadyExistsException("User with such username or email already exists", ex);
+        }
     }
 
     private static UserResponse toDto(User user) {
+        var team = user.getTeam();
+
         return new UserResponse(
                 user.getId(),
                 user.getUsername(),
                 user.getEmail(),
-                user.getRole().toString(),
-                new TeamResponse(
-                        user.getTeam().getId(),
-                        user.getTeam().getName(),
-                        user.getTeam().getShortName(),
-                        user.getTeam().getCountry(),
-                        user.getTeam().getFoundedYear(),
-                        user.getTeam().getTeamPrincipal()
+                user.getRole().name(),
+                team == null ? null : new TeamResponse(
+                        team.getId(),
+                        team.getName(),
+                        team.getShortName(),
+                        team.getCountry(),
+                        team.getFoundedYear(),
+                        team.getTeamPrincipal()
                 ),
                 user.getCreatedAt()
         );

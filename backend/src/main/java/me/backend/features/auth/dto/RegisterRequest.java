@@ -2,11 +2,13 @@ package me.backend.features.auth.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
         @NotBlank
         @Size(min = 3, max = 50)
+        @Pattern(regexp = "^[A-Za-z0-9_.-]*$", message = "Only letters, digits, '.', '_' and '-' are allowed")
         String username,
 
         @NotBlank

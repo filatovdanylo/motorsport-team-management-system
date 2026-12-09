@@ -17,12 +17,12 @@ public class AuthService {
     }
 
     public SecurityContext authenticate(String username, String password) {
-        Authentication unauthenticated = new UsernamePasswordAuthenticationToken(username, password);
-        Authentication authenticated = authenticationManager.authenticate(unauthenticated);
+        Authentication authenticated = authenticationManager.authenticate(
+                UsernamePasswordAuthenticationToken.unauthenticated(username, password)
+        );
 
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authenticated);
-        SecurityContextHolder.setContext(context);
 
         return context;
     }

@@ -12,8 +12,13 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true, length = 50)
     private String username;
+
+    @Column(nullable = false, unique = true)
     private String email;
+
+    @Column(nullable = false)
     private String passwordHash;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -21,8 +26,10 @@ public class User {
     private Team team;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private Role role;
 
+    @Column(nullable = false)
     private OffsetDateTime createdAt;
 
     public enum Role {
