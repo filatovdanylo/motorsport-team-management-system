@@ -38,11 +38,11 @@ public final class AuthenticatedUser implements UserDetails, CredentialsContaine
     }
 
     public boolean isAdmin() {
-        return "ADMIN".equals(role);
+        return "ADMIN".equalsIgnoreCase(role);
     }
 
     public boolean isManager() {
-        return "MANAGER".equals(role);
+        return "MANAGER".equalsIgnoreCase(role);
     }
 
     @Override
