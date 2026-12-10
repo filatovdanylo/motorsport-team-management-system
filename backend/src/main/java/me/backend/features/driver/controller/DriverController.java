@@ -6,6 +6,7 @@ import me.backend.features.driver.dto.DriverResponse;
 import me.backend.features.driver.dto.UpdateDriverRequest;
 import me.backend.features.driver.service.DriverService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -32,17 +33,20 @@ public class DriverController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<DriverResponse> updateDriver(@PathVariable long id, @Valid @RequestBody UpdateDriverRequest request) {
         return ResponseEntity.ok(driverService.updateDriver(id, request));
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteDriver(@PathVariable long id) {
         driverService.deleteDriverById(id);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<DriverResponse> createDriver(@Valid @RequestBody CreateDriverRequest createDriverRequest) {
         DriverResponse newDriver = driverService.createDriver(createDriverRequest);
 

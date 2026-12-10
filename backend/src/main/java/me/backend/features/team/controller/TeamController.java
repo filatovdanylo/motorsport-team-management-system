@@ -5,7 +5,10 @@ import me.backend.features.team.dto.CreateTeamRequest;
 import me.backend.features.team.dto.TeamResponse;
 import me.backend.features.team.dto.UpdateTeamRequest;
 import me.backend.features.team.service.TeamService;
+import me.backend.security.AuthenticatedUser;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -32,17 +35,23 @@ public class TeamController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TeamResponse> updateTeam(@PathVariable long id, @Valid @RequestBody UpdateTeamRequest request) {
+    @PreAuthorize("@teamAuth.canUpdate(authentication.principal, id)")
+    public ResponseEntity<TeamResponse> updateTeam(
+            @PathVariable long id,
+            @Valid @RequestBody UpdateTeamRequest request
+            ) {
         return ResponseEntity.ok(teamService.updateTeam(id, request));
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteTeam(@PathVariable long id) {
         teamService.deleteTeamById(id);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TeamResponse> createTeam(@Valid @RequestBody CreateTeamRequest createTeamRequest) {
         TeamResponse newTeam = teamService.createTeam(createTeamRequest);
 

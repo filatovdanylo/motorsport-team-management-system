@@ -5,7 +5,10 @@ import me.backend.features.contract.dto.CreateDriverContractRequest;
 import me.backend.features.contract.dto.DriverContractResponse;
 import me.backend.features.contract.dto.UpdateDriverContractRequest;
 import me.backend.features.contract.service.DriverContractService;
+import me.backend.security.AuthenticatedUser;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -34,6 +37,7 @@ public class DriverContractController {
     }
 
     @PostMapping
+    @PreAuthorize("@contractAuth.canCreate(authentication.principal, request.teamId())")
     public ResponseEntity<DriverContractResponse> create(@Valid @RequestBody CreateDriverContractRequest request) {
         DriverContractResponse newContract = driverContractService.create(request);
 
@@ -46,6 +50,7 @@ public class DriverContractController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("@contractAuth.canUpdate(authentication.principal, id, request.teamId())")
     public ResponseEntity<DriverContractResponse> update(
             @PathVariable long id,
             @Valid @RequestBody UpdateDriverContractRequest request
@@ -54,7 +59,8 @@ public class DriverContractController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable long id) {
+    @PreAuthorize("@contractAuth.canDelete(actor, id)")
+    public ResponseEntity<Void> delete(@PathVariable long id, @AuthenticationPrincipal AuthenticatedUser actor) {
         driverContractService.delete(id);
         return ResponseEntity.noContent().build();
     }
