@@ -1,6 +1,8 @@
 package me.backend.features.contract.controller;
 
 import jakarta.validation.Valid;
+import me.backend.common.PageResponse;
+import me.backend.common.Paging;
 import me.backend.features.contract.dto.CreateDriverContractRequest;
 import me.backend.features.contract.dto.DriverContractResponse;
 import me.backend.features.contract.dto.UpdateDriverContractRequest;
@@ -13,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/driver-contracts")
@@ -24,11 +25,13 @@ public class DriverContractController {
     }
 
     @GetMapping
-    public ResponseEntity<List<DriverContractResponse>> getAll(
+    public ResponseEntity<PageResponse<DriverContractResponse>> getAll(
             @RequestParam(required = false) Long driverId,
-            @RequestParam(required = false) Long teamId
+            @RequestParam(required = false) Long teamId,
+            @RequestParam(defaultValue = "" + Paging.DEFAULT_PAGE) int page,
+            @RequestParam(defaultValue = "" + Paging.DEFAULT_SIZE) int size
     ) {
-        return ResponseEntity.ok(driverContractService.getAll(driverId, teamId));
+        return ResponseEntity.ok(driverContractService.getAll(driverId, teamId, page, size));
     }
 
     @GetMapping("/{id}")

@@ -1,6 +1,8 @@
 package me.backend.features.driver.controller;
 
 import jakarta.validation.Valid;
+import me.backend.common.PageResponse;
+import me.backend.common.Paging;
 import me.backend.features.driver.dto.CreateDriverRequest;
 import me.backend.features.driver.dto.DriverResponse;
 import me.backend.features.driver.dto.UpdateDriverRequest;
@@ -23,8 +25,16 @@ public class DriverController {
     }
 
     @GetMapping
-    public ResponseEntity<List<DriverResponse>> getAllDrivers() {
-        return ResponseEntity.ok(driverService.getAllDrivers());
+    public ResponseEntity<PageResponse<DriverResponse>> getDrivers(
+            @RequestParam(defaultValue = "" + Paging.DEFAULT_PAGE) int page,
+            @RequestParam(defaultValue = "" + Paging.DEFAULT_SIZE) int size
+    ) {
+        return ResponseEntity.ok(driverService.getDrivers(page, size));
+    }
+
+    @GetMapping("/options")
+    public ResponseEntity<List<DriverResponse>> getDriverOptions() {
+        return ResponseEntity.ok(driverService.getDriverOptions());
     }
 
     @GetMapping("/{id}")

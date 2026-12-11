@@ -1,5 +1,7 @@
 package me.backend.features.user.service;
 
+import me.backend.common.PageResponse;
+import me.backend.common.Paging;
 import me.backend.exception.AlreadyExistsException;
 import me.backend.exception.FieldValidationException;
 import me.backend.exception.ResourceNotFoundException;
@@ -15,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
-import java.util.List;
 
 @Service
 public class UserService {
@@ -27,10 +28,11 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public List<UserResponse> getAllUsers() {
-        return userRepository.findAll()
-                .stream().map(UserService::toDto)
-                .toList();
+    @Transactional(readOnly = true)
+    public PageResponse<UserResponse> getUsers(int page, int size) {
+        return PageResponse.from(
+                userRepository.findPageWithTeam(Paging.of(page, size)).map(UserService::toDto)
+        );
     }
 
     @Transactional(readOnly = true)

@@ -1,6 +1,8 @@
 package me.backend.features.contract.service;
 
 import jakarta.persistence.EntityManager;
+import me.backend.common.PageResponse;
+import me.backend.common.Paging;
 import me.backend.exception.AlreadyExistsException;
 import me.backend.exception.ResourceNotFoundException;
 import me.backend.features.contract.DriverContract;
@@ -14,6 +16,8 @@ import me.backend.features.driver.service.DriverService;
 import me.backend.features.team.Team;
 import me.backend.features.team.dto.TeamResponse;
 import me.backend.features.team.service.TeamService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,21 +44,21 @@ public class DriverContractService {
         this.entityManager = entityManager;
     }
 
-    public List<DriverContractResponse> getAll(Long driverId, Long teamId) {
-        List<DriverContract> contracts;
+    public PageResponse<DriverContractResponse> getAll(Long driverId, Long teamId, int page, int size) {
+        Pageable pageable = Paging.of(page, size);
+
+        Page<DriverContract> contracts;
         if (driverId != null && teamId != null) {
-            contracts = driverContractRepository.findAllByDriverIdAndTeamIdWithDetails(driverId, teamId);
+            contracts = driverContractRepository.findPageByDriverIdAndTeamIdWithDetails(driverId, teamId, pageable);
         } else if (driverId != null) {
-            contracts = driverContractRepository.findAllByDriverIdWithDetails(driverId);
+            contracts = driverContractRepository.findPageByDriverIdWithDetails(driverId, pageable);
         } else if (teamId != null) {
-            contracts = driverContractRepository.findAllByTeamIdWithDetails(teamId);
+            contracts = driverContractRepository.findPageByTeamIdWithDetails(teamId, pageable);
         } else {
-            contracts = driverContractRepository.findAllWithDetails();
+            contracts = driverContractRepository.findPageWithDetails(pageable);
         }
 
-        return contracts.stream()
-                .map(DriverContractService::mapContractToDto)
-                .toList();
+        return PageResponse.from(contracts.map(DriverContractService::mapContractToDto));
     }
 
     public DriverContractResponse getById(long id) {

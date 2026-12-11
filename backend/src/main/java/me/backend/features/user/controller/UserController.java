@@ -1,11 +1,11 @@
 package me.backend.features.user.controller;
 
+import me.backend.common.PageResponse;
+import me.backend.common.Paging;
 import me.backend.features.user.dto.UserResponse;
 import me.backend.features.user.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
@@ -16,8 +16,11 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserResponse>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    public ResponseEntity<PageResponse<UserResponse>> getUsers(
+            @RequestParam(defaultValue = "" + Paging.DEFAULT_PAGE) int page,
+            @RequestParam(defaultValue = "" + Paging.DEFAULT_SIZE) int size
+    ) {
+        return ResponseEntity.ok(userService.getUsers(page, size));
     }
 
     @GetMapping("/{id}")

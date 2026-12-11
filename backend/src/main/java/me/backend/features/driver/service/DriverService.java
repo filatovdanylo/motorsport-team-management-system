@@ -1,5 +1,7 @@
 package me.backend.features.driver.service;
 
+import me.backend.common.PageResponse;
+import me.backend.common.Paging;
 import me.backend.exception.AlreadyExistsException;
 import me.backend.exception.ResourceNotFoundException;
 import me.backend.features.driver.Driver;
@@ -22,8 +24,15 @@ public class DriverService {
     }
 
     @Transactional(readOnly = true)
-    public List<DriverResponse> getAllDrivers() {
-        return driverRepository.findAll().stream()
+    public PageResponse<DriverResponse> getDrivers(int page, int size) {
+        return PageResponse.from(
+                driverRepository.findPage(Paging.of(page, size)).map(DriverService::mapDriverToDto)
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<DriverResponse> getDriverOptions() {
+        return driverRepository.findAllSorted().stream()
                 .map(DriverService::mapDriverToDto)
                 .toList();
     }

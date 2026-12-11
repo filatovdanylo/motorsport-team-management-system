@@ -15,6 +15,7 @@ import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -159,6 +160,21 @@ public class GlobalExceptionHandler {
 
         problemDetail.setTitle("Forbidden");
         problemDetail.setProperty("timestamp", Instant.now());
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ProblemDetail handleTypeMismatchException(MethodArgumentTypeMismatchException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Invalid value for parameter '" + ex.getName() + "'"
+        );
+
+        problemDetail.setTitle("Invalid Parameter");
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        log.warn("Invalid parameter {}: {}", ex.getName(), ex.getValue());
 
         return problemDetail;
     }
