@@ -1,13 +1,17 @@
 package me.backend.features.user.service;
 
+import jakarta.persistence.EntityManager;
 import me.backend.common.PageResponse;
 import me.backend.common.Paging;
 import me.backend.exception.AlreadyExistsException;
+import me.backend.exception.ConflictException;
 import me.backend.exception.FieldValidationException;
 import me.backend.exception.ResourceNotFoundException;
 import me.backend.features.auth.dto.ChangePasswordRequest;
 import me.backend.features.auth.dto.RegisterRequest;
+import me.backend.features.team.Team;
 import me.backend.features.team.dto.TeamResponse;
+import me.backend.features.team.service.TeamService;
 import me.backend.features.user.User;
 import me.backend.features.user.dto.UserResponse;
 import me.backend.features.user.repository.UserRepository;
@@ -22,10 +26,19 @@ import java.time.OffsetDateTime;
 public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final TeamService teamService;
+    private final EntityManager entityManager;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            TeamService teamService,
+            EntityManager entityManager
+    ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.teamService = teamService;
+        this.entityManager = entityManager;
     }
 
     @Transactional(readOnly = true)
@@ -77,12 +90,63 @@ public class UserService {
     }
 
     @Transactional
-    public void deleteUser(long id) {
-        if (!userRepository.existsById(id)) {
-            throw new ResourceNotFoundException("User with id " + id + " not found");
+    public UserResponse changeRole(long id, User.Role newRole) {
+        var user = findWithTeamOrThrow(id);
+
+        if (user.getRole() == User.Role.ADMIN && newRole != User.Role.ADMIN) {
+            requireAnotherAdmin("Cannot remove the role of the last admin");
         }
 
-        userRepository.deleteById(id);
+        user.setRole(newRole);
+        if (newRole != User.Role.MANAGER) {
+            user.setTeam(null);
+        }
+
+        return toDto(user);
+    }
+
+    @Transactional
+    public UserResponse assignTeam(long id, Long teamId) {
+        var user = findWithTeamOrThrow(id);
+
+        if (teamId == null) {
+            user.setTeam(null);
+            return toDto(user);
+        }
+
+        if (user.getRole() != User.Role.MANAGER) {
+            throw new ConflictException("Only users with the MANAGER role can be assigned to a team");
+        }
+
+        teamService.getTeamById(teamId);
+        user.setTeam(entityManager.getReference(Team.class, teamId));
+
+        return toDto(user);
+    }
+
+    @Transactional
+    public void deleteUser(long id, long actorId) {
+        var user = findWithTeamOrThrow(id);
+
+        if (id == actorId) {
+            throw new ConflictException("You cannot delete your own account");
+        }
+        if (user.getRole() == User.Role.ADMIN) {
+            requireAnotherAdmin("Cannot delete the last admin");
+        }
+
+        userRepository.delete(user);
+    }
+
+    private User findWithTeamOrThrow(long id) {
+        return userRepository.findByIdWithTeam(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User with id " + id + " not found"));
+    }
+
+    private void requireAnotherAdmin(String message) {
+        if (userRepository.countByRole(User.Role.ADMIN) <= 1) {
+            throw new ConflictException(message);
+        }
     }
 
     private User createUser(String username, String email, String password, User.Role role) {

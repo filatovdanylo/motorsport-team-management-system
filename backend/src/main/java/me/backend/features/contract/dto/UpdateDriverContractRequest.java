@@ -38,10 +38,6 @@ public record UpdateDriverContractRequest(
 ) {
     @AssertTrue(message = "contractEnd must not be before contractStart")
     public boolean isContractPeriodValid() {
-        if (contractStart == null || contractEnd == null) {
-            return true;
-        }
-
-        return contractEnd.isAfter(contractStart) || contractEnd.isEqual(contractStart);
+        return contractStart == null || contractEnd == null || !contractEnd.isBefore(contractStart);
     }
 }

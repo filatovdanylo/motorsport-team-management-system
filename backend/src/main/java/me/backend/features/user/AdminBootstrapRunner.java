@@ -7,6 +7,8 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
+
 @Slf4j
 @Component
 public class AdminBootstrapRunner implements ApplicationRunner {
@@ -34,8 +36,9 @@ public class AdminBootstrapRunner implements ApplicationRunner {
             return;
         }
 
-        if (username.length() < 3 || username.length() > 50 || password.length() < 8 || password.length() > 72) {
-            log.warn("Admin bootstrap skipped: username must be 3-50 and password 8-72 characters long");
+        if (username.length() < 3 || username.length() > 50 || password.length() < 8
+                || password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            log.warn("Admin bootstrap skipped: username must be 3-50 characters and password 8-72 characters (max 72 bytes)");
             return;
         }
 

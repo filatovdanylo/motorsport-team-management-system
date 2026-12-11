@@ -2,6 +2,7 @@ package me.backend.exception.handler;
 
 import lombok.extern.slf4j.Slf4j;
 import me.backend.exception.AlreadyExistsException;
+import me.backend.exception.ConflictException;
 import me.backend.exception.FieldValidationException;
 import me.backend.exception.ResourceNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -102,6 +103,21 @@ public class GlobalExceptionHandler {
         problemDetail.setProperty("timestamp", Instant.now());
 
         log.warn("Resource already exists: {}", ex.getMessage());
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ProblemDetail handleConflictException(ConflictException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                ex.getMessage()
+        );
+
+        problemDetail.setTitle("Conflict");
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        log.warn("Conflict: {}", ex.getMessage());
 
         return problemDetail;
     }
